@@ -102,6 +102,7 @@ body {
 }
 
 body {
+  overflow-x: clip; /* confetti may fly past the edges */
   font-family: var(--font-ui);
   background: var(--bg);
   color: var(--text);
