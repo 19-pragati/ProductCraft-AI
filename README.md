@@ -1,6 +1,6 @@
 # ProductCraft AI
 
-Turn a product name into a ready-to-use product card. Type it, say it in your language, or show a hand gesture to the camera, and AI writes the **title**, **description**, **keywords** and **highlights**, shown as an animated, interactive card.
+Turns a product name into a ready-to-use product card. Type it, say it in your language, or show a hand gesture to the camera, and AI writes the **title**, **description**, **keywords** and **highlights**, shown as an animated, interactive card.
 
 Built for the Indus Net Technologies assignment: **Assignment 2, AI Content Generator for Product Cards**.
 
@@ -96,24 +96,7 @@ Comfort settings (⚙ button or `,` key): theme, high contrast, text size, reduc
 The app is live on Vercel: <https://product-craft-ai.vercel.app/>
 Every push to `main` deploys automatically.
 
-### Deploy your own copy (no install needed)
-
-1. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
-2. Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub and import this repository.
-3. Before deploying, open **Environment Variables** and add `GEMINI_API_KEY` with your key.
-4. Click **Deploy**. Vercel builds the app and gives you a link.
-
-The key stays on the server inside `api/generate.js`; the browser never sees it.
-If no key is set, the app still works in **demo mode** with sample text.
-
-## Run locally (optional)
-
-```bash
-npm install
-npm run dev          # UI only, runs in demo mode
-# or, to use the real AI locally:
-npx vercel dev       # needs GEMINI_API_KEY in .env
-```
+ 
 
 ## Folder structure
 
@@ -146,6 +129,6 @@ src/
 
 ## Known limits and next steps
 
-- Voice input needs Chrome, Edge or Safari (Firefox has no speech recognition yet).
+- Voice input needs Chrome, Edge or Safari.
 - Hand gestures need a webcam and a reasonably recent device.
 - Next ideas: image upload so AI can describe a real photo, bulk CSV generation, shareable card links.
