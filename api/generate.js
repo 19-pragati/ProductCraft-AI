@@ -82,13 +82,20 @@ export default async function handler(req, res) {
     );
 
     if (upstream.status === 429) return res.status(429).json({ error: 'rate_limited' });
-    if (!upstream.ok) return res.status(502).json({ error: 'ai_failed' });
+    if (!upstream.ok) {
+      // Pass Google's short reason through (never the key) so problems are easy to spot.
+      const err = await upstream.json().catch(() => ({}));
+      const detail = `${upstream.status} ${err?.error?.status || ''} ${err?.error?.message || ''}`.trim();
+      console.error('Gemini error:', detail);
+      return res.status(502).json({ error: 'ai_failed', detail: detail.slice(0, 300) });
+    }
 
     const data = await upstream.json();
     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
     const parsed = JSON.parse(text.replace(/```json|```/g, '').trim());
     return res.status(200).json(shape(parsed));
-  } catch {
-    return res.status(502).json({ error: 'ai_failed' });
+  } catch (e) {
+    console.error('Generate failed:', e?.message);
+    return res.status(502).json({ error: 'ai_failed', detail: 'Could not read the AI response.' });
   }
 }

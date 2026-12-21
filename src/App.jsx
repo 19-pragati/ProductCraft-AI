@@ -300,7 +300,7 @@ export default function App() {
           <section className="stage" ref={stageRef}>
             <Confetti fire={burst} colors={[...palette, '#ffffff', '#facc15']} />
             {loading && <CardSkeleton />}
-            {!loading && gen.status === 'error' && <ErrorState code={gen.error} onRetry={regenerate} />}
+            {!loading && gen.status === 'error' && <ErrorState code={gen.error} detail={gen.errorDetail} onRetry={regenerate} />}
             {!loading && gen.status !== 'error' && current && (
               <>
                 <ProductCard

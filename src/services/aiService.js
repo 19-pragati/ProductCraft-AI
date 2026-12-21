@@ -57,9 +57,10 @@ function demoCard({ name, category, tone }) {
 }
 
 export class AiError extends Error {
-  constructor(code) {
+  constructor(code, detail) {
     super(code);
     this.code = code;
+    this.detail = detail;
   }
 }
 
@@ -84,7 +85,7 @@ export async function generateProductDetails(input) {
 
   const data = await res.json().catch(() => ({}));
   if (res.status === 503 && data.error === 'missing_key') return demoCard(input);
-  if (!res.ok) throw new AiError(data.error || 'ai_failed');
+  if (!res.ok) throw new AiError(data.error || 'ai_failed', data.detail);
 
   return { ...data, source: 'gemini' };
 }

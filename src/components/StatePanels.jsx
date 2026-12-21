@@ -42,7 +42,7 @@ export function EmptyState() {
   );
 }
 
-export function ErrorState({ code, onRetry }) {
+export function ErrorState({ code, detail, onRetry }) {
   const { t } = usePreferences();
   return (
     <div className="error-state" role="alert">
@@ -50,6 +50,7 @@ export function ErrorState({ code, onRetry }) {
         ⚡
       </span>
       <p>{t.errors[code] || t.errors.ai_failed}</p>
+      {detail && <small className="error-detail">{detail}</small>}
       <button type="button" className="btn-soft" onClick={onRetry}>
         ↻ {t.regenerate}
       </button>

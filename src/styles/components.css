@@ -830,6 +830,13 @@
 .error-icon {
   font-size: 2.4rem;
 }
+.error-detail {
+  display: block;
+  margin: -8px 0 16px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  word-break: break-word;
+}
 .error-state p {
   margin: 10px 0 18px;
 }

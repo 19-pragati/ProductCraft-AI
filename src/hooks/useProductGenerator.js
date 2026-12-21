@@ -26,7 +26,7 @@ function reducer(state, action) {
         cards: [action.card, ...state.cards].slice(0, 20),
       };
     case 'ERROR':
-      return { ...state, status: 'error', error: action.code };
+      return { ...state, status: 'error', error: action.code, errorDetail: action.detail };
     case 'SELECT':
       return { ...state, status: 'success', currentId: action.id, error: null };
     case 'STEP': {
@@ -89,7 +89,7 @@ export function useProductGenerator() {
       dispatch({ type: 'SUCCESS', card });
       return card;
     } catch (e) {
-      dispatch({ type: 'ERROR', code: e.code || 'ai_failed' });
+      dispatch({ type: 'ERROR', code: e.code || 'ai_failed', detail: e.detail });
       return null;
     }
   }, []);
