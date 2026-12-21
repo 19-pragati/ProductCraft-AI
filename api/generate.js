@@ -1,7 +1,7 @@
 // Vercel serverless function: keeps the Gemini key on the server.
 // POST /api/generate  { name, category, tone, language }
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 const TONES = ['friendly', 'professional', 'playful', 'luxury', 'minimal'];
 
 // Inputs go into the prompt as data, so strip anything that could break it.

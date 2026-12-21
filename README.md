@@ -79,7 +79,7 @@ Comfort settings (⚙ button or `,` key): theme, high contrast, text size, reduc
 
 - React 18 + Vite
 - Plain CSS with custom properties (no UI library)
-- Google Gemini (`gemini-2.5-flash`) through a Vercel serverless function
+- Google Gemini (`gemini-3.5-flash`) through a Vercel serverless function
 - Web Speech API (speech recognition + speech synthesis)
 - MediaPipe Tasks Vision (hand gestures, loaded only when turned on)
 - `html-to-image` for “Save as image”
