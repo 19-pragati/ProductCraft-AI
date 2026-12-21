@@ -4,11 +4,17 @@ Turn a product name into a ready-to-use product card. Type it, say it in your la
 
 Built for the Indus Net Technologies assignment: **Assignment 2, AI Content Generator for Product Cards**.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** [product-craft-ai.vercel.app](https://product-craft-ai.vercel.app/)
 
-| Light | Dark | Mobile |
-| --- | --- | --- |
-| ![Light theme](docs/screenshot-light.png) | ![Dark theme](docs/screenshot-dark.png) | ![Mobile](docs/screenshot-mobile.png) |
+Screenshots from the live site. All text on the cards was written by Google Gemini.
+
+| English card (Friendly tone) | Hindi card (Luxury tone) |
+| --- | --- |
+| ![English card](docs/live-english.jpg) | ![Hindi card](docs/live-hindi.jpg) |
+
+| Dark theme | Mobile |
+| --- | --- |
+| ![Dark theme](docs/live-dark.jpg) | ![Mobile view](docs/live-mobile.jpg) |
 
 ---
 
@@ -30,6 +36,7 @@ Built for the Indus Net Technologies assignment: **Assignment 2, AI Content Gene
 - **5 tones:** Friendly, Professional, Playful, Luxury, Minimal
 - **16 output languages**, including Hindi, Bengali, Tamil, Telugu, Marathi, Urdu and Arabic (right-to-left text is handled)
 - Edit any AI text after it is generated, or regenerate with one tap
+- Clear error messages: if Gemini refuses a request, the card shows Google's short reason so problems are easy to fix
 
 ### Voice (Web Speech API)
 - Mic on every field for dictation, in the selected language
@@ -84,7 +91,12 @@ Comfort settings (⚙ button or `,` key): theme, high contrast, text size, reduc
 - MediaPipe Tasks Vision (hand gestures, loaded only when turned on)
 - `html-to-image` for “Save as image”
 
-## Run it without installing anything (Vercel)
+## Deployment
+
+The app is live on Vercel: <https://product-craft-ai.vercel.app/>
+Every push to `main` deploys automatically.
+
+### Deploy your own copy (no install needed)
 
 1. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 2. Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub and import this repository.
