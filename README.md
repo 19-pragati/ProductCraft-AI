@@ -2,8 +2,6 @@
 
 Turns a product name into a ready-to-use product card. Type it, say it in your language, or show a hand gesture to the camera, and AI writes the **title**, **description**, **keywords** and **highlights**, shown as an animated, interactive card.
 
-Built for the Indus Net Technologies assignment: **Assignment 2, AI Content Generator for Product Cards**.
-
 **Live demo:** [product-craft-ai.vercel.app](https://product-craft-ai.vercel.app/)
 
 Screenshots from the live site. All text on the cards was written by Google Gemini.
